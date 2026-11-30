@@ -10,18 +10,19 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+
 import org.apache.poi.ss.usermodel.CellType;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.util.CellRangeAddress;
 import org.apache.poi.ss.util.CellReference;
+import org.apache.poi.xddf.usermodel.chart.AxisPosition;
+import org.apache.poi.xddf.usermodel.chart.ChartTypes;
 import org.apache.poi.xddf.usermodel.chart.LegendPosition;
 import org.apache.poi.xddf.usermodel.chart.MarkerStyle;
 import org.apache.poi.xddf.usermodel.chart.XDDFDataSourcesFactory;
 import org.apache.poi.xddf.usermodel.chart.XDDFNumericalDataSource;
-import org.apache.poi.ss.usermodel.Row;
-import org.apache.poi.ss.usermodel.Sheet;
-import org.apache.poi.ss.usermodel.Workbook;
-import org.apache.poi.xddf.usermodel.chart.AxisPosition;
-import org.apache.poi.xddf.usermodel.chart.ChartTypes;
 import org.apache.poi.xddf.usermodel.chart.XDDFScatterChartData;
 import org.apache.poi.xddf.usermodel.chart.XDDFValueAxis;
 import org.apache.poi.xssf.usermodel.XSSFChart;
@@ -52,11 +53,11 @@ public class DetailedReport {
      * @param argumentSemesters the semesters we project with
      * @param argumentLocation the location we write the report
      */
-<span class="fc" id="L55">    public DetailedReport(ArrayList&lt;Semester&gt; argumentSemesters, Path argumentLocation) {</span>
-<span class="fc" id="L56">        allSemesters = argumentSemesters;</span>
-<span class="fc" id="L57">        reportLocation = argumentLocation;</span>
-<span class="fc" id="L58">        lastSemester = allSemesters.get(allSemesters.size()-1);</span>
-<span class="fc" id="L59">    }</span>
+<span class="fc" id="L56">    public DetailedReport(ArrayList&lt;Semester&gt; argumentSemesters, Path argumentLocation) {</span>
+<span class="fc" id="L57">        allSemesters = argumentSemesters;</span>
+<span class="fc" id="L58">        reportLocation = argumentLocation;</span>
+<span class="fc" id="L59">        lastSemester = allSemesters.get(allSemesters.size()-1);</span>
+<span class="fc" id="L60">    }</span>
 
     /**
      * Creates our DPR filename.
@@ -64,8 +65,8 @@ public class DetailedReport {
      */
     public String createDPRFileName()
     {
-<span class="fc" id="L67">        String fNameWithSpaces = &quot;Detailed Projection Report-&quot; + lastSemester.getSemesterTitle();</span>
-<span class="fc" id="L68">        return fNameWithSpaces.replace(' ','-');</span>
+<span class="fc" id="L68">        String fNameWithSpaces = &quot;Detailed Projection Report-&quot; + lastSemester.getSemesterTitle();</span>
+<span class="fc" id="L69">        return fNameWithSpaces.replace(' ','-');</span>
     }
 
     /** 
@@ -78,74 +79,74 @@ public class DetailedReport {
     public void writeReport(List&lt;SummaryReport.CourseProjection&gt; projectionsList) throws IOException
     {
         //Collect these into map for easier earch
-<span class="fc" id="L81">        Map&lt;String, SummaryReport.CourseProjection&gt; projectionsMap = projectionsList.stream()</span>
-<span class="fc" id="L82">        .collect(Collectors.toMap(SummaryReport.CourseProjection::courseName, Function.identity() ));</span>
+<span class="fc" id="L82">        Map&lt;String, SummaryReport.CourseProjection&gt; projectionsMap = projectionsList.stream()</span>
+<span class="fc" id="L83">        .collect(Collectors.toMap(SummaryReport.CourseProjection::courseName, Function.identity() ));</span>
 
         //Create directory,decide filename
-<span class="fc" id="L85">        Files.createDirectories(reportLocation);</span>
-<span class="fc" id="L86">        Path outputSS = reportLocation.resolve(createDPRFileName()+&quot;.xlsx&quot;);</span>
+<span class="fc" id="L86">        Files.createDirectories(reportLocation);</span>
+<span class="fc" id="L87">        Path outputSS = reportLocation.resolve(createDPRFileName()+&quot;.xlsx&quot;);</span>
 
         //Create workbook
-<span class="fc" id="L89">		Workbook DetailedProjectionReportWorkbook = new XSSFWorkbook();</span>
+<span class="fc" id="L90">		Workbook DetailedProjectionReportWorkbook = new XSSFWorkbook();</span>
 
         //Get list of courses from last snapshot
         //Sort by coursename
-<span class="fc" id="L93">        var snapshots = lastSemester.getEnrollmentSnapshots();</span>
-<span class="fc" id="L94">        var courseList = snapshots.get(snapshots.size()-1).getCourseList();</span>
-<span class="fc" id="L95">        courseList.sort(Comparator.comparing(Course::getCourseName));</span>
+<span class="fc" id="L94">        var snapshots = lastSemester.getEnrollmentSnapshots();</span>
+<span class="fc" id="L95">        var courseList = snapshots.get(snapshots.size()-1).getCourseList();</span>
+<span class="fc" id="L96">        courseList.sort(Comparator.comparing(Course::getCourseName));</span>
 
 
-<span class="fc bfc" id="L98" title="All 2 branches covered.">        for(int i=0; i&lt; courseList.size(); i++)</span>
+<span class="fc bfc" id="L99" title="All 2 branches covered.">        for(int i=0; i&lt; courseList.size(); i++)</span>
         {
-<span class="fc" id="L100">            Course course = courseList.get(i);</span>
+<span class="fc" id="L101">            Course course = courseList.get(i);</span>
 
-<span class="fc" id="L102">            Sheet courseSheet = DetailedProjectionReportWorkbook.createSheet(course.getCourseName());</span>
+<span class="fc" id="L103">            Sheet courseSheet = DetailedProjectionReportWorkbook.createSheet(course.getCourseName());</span>
             
 
-<span class="fc" id="L105">            Row Header = courseSheet.createRow(0);</span>
-<span class="fc" id="L106">            int columnGuide = -1;</span>
-<span class="fc bfc" id="L107" title="All 2 branches covered.">            for( Semester semester : allSemesters)</span>
+<span class="fc" id="L106">            Row Header = courseSheet.createRow(0);</span>
+<span class="fc" id="L107">            int columnGuide = -1;</span>
+<span class="fc bfc" id="L108" title="All 2 branches covered.">            for( Semester semester : allSemesters)</span>
             {
-<span class="fc" id="L109">                var enrollmentPoints = Course.getPoints(semester, course.getCourseName());</span>
+<span class="fc" id="L110">                var enrollmentPoints = Course.getPoints(semester, course.getCourseName());</span>
                 
-<span class="fc bfc" id="L111" title="All 2 branches covered.">                if(!semester.equals(lastSemester))</span>
-<span class="fc" id="L112">                {(Header.createCell(++columnGuide)).setCellValue(&quot;d Historical&quot;);}</span>
-<span class="fc" id="L113">                else {(Header.createCell(++columnGuide)).setCellValue(&quot;d Current&quot;);}</span>
-<span class="fc" id="L114">                (Header.createCell(++columnGuide)).setCellValue(semester.getSemesterTitle());</span>
+<span class="fc bfc" id="L112" title="All 2 branches covered.">                if(!semester.equals(lastSemester))</span>
+<span class="fc" id="L113">                {(Header.createCell(++columnGuide)).setCellValue(&quot;d Historical&quot;);}</span>
+<span class="fc" id="L114">                else {(Header.createCell(++columnGuide)).setCellValue(&quot;d Current&quot;);}</span>
+<span class="fc" id="L115">                (Header.createCell(++columnGuide)).setCellValue(semester.getSemesterTitle());</span>
 
 
-<span class="fc" id="L117">                createRow(courseSheet, columnGuide, enrollmentPoints);</span>
+<span class="fc" id="L118">                createRow(courseSheet, columnGuide, enrollmentPoints);</span>
 
                 //Display projection this course
-<span class="fc bfc" id="L120" title="All 2 branches covered.">                if(semester.equals(lastSemester))</span>
+<span class="fc bfc" id="L121" title="All 2 branches covered.">                if(semester.equals(lastSemester))</span>
                 {
 
                 // Note: the explicit return of columnGuide is not required;  this could be handled implicitly by just relying
                 // on the pointer being updated, however it is included for clarity's sake.
-<span class="fc" id="L125">                columnGuide = configureProjectionCells(projectionsMap, course, courseSheet, Header, columnGuide,</span>
+<span class="fc" id="L126">                columnGuide = configureProjectionCells(projectionsMap, course, courseSheet, Header, columnGuide,</span>
                         enrollmentPoints);
                 }
 
-<span class="fc" id="L129">            }</span>
+<span class="fc" id="L130">            }</span>
             //Size Column
-<span class="fc bfc" id="L131" title="All 2 branches covered.">            for(int columns = 0 ; columns &lt; columnGuide; columns++ )</span>
+<span class="fc bfc" id="L132" title="All 2 branches covered.">            for(int columns = 0 ; columns &lt; columnGuide; columns++ )</span>
             {
-<span class="fc" id="L133">                courseSheet.autoSizeColumn(columns);</span>
+<span class="fc" id="L134">                courseSheet.autoSizeColumn(columns);</span>
             }
-<span class="fc" id="L135">            createEnrollmentChart((XSSFSheet) courseSheet, columnGuide + 3);</span>
+<span class="fc" id="L136">            createEnrollmentChart((XSSFSheet) courseSheet, columnGuide + 3);</span>
         }
 
         
         //Write
         
-<span class="fc" id="L141">        try (FileOutputStream fileOutputStream =</span>
-<span class="fc" id="L142">                new FileOutputStream(outputSS.toFile())) {</span>
+<span class="fc" id="L142">        try (FileOutputStream fileOutputStream =</span>
+<span class="fc" id="L143">                new FileOutputStream(outputSS.toFile())) {</span>
 
-<span class="fc" id="L144">            DetailedProjectionReportWorkbook.write(fileOutputStream);</span>
+<span class="fc" id="L145">            DetailedProjectionReportWorkbook.write(fileOutputStream);</span>
         }
 
-<span class="fc" id="L147">        DetailedProjectionReportWorkbook.close();</span>
-<span class="fc" id="L148">    }</span>
+<span class="fc" id="L148">        DetailedProjectionReportWorkbook.close();</span>
+<span class="fc" id="L149">    }</span>
 
     /**
      * Configures our projection related cells.
@@ -163,27 +164,27 @@ public class DetailedReport {
         //Projected columns
         //Last enrollment point of current &amp; 
         //Projection at d=1
-<span class="fc" id="L166">        (Header.createCell(++columnGuide)).setCellValue(&quot;d Projected&quot;);</span>
-<span class="fc" id="L167">        (Header.createCell(++columnGuide)).setCellValue(&quot;Projected&quot;);</span>
+<span class="fc" id="L167">        (Header.createCell(++columnGuide)).setCellValue(&quot;d Projected&quot;);</span>
+<span class="fc" id="L168">        (Header.createCell(++columnGuide)).setCellValue(&quot;Projected&quot;);</span>
 
         //Find THIS course
-<span class="fc" id="L170">        SummaryReport.CourseProjection thisCourseProjection = projectionsMap.get(course.getCourseName());</span>
+<span class="fc" id="L171">        SummaryReport.CourseProjection thisCourseProjection = projectionsMap.get(course.getCourseName());</span>
        
         //If we start at the last snapshot the chart would be a straight line
         //Instead of always starting from the last snapshot, we start from the most recent snapshot
         //If the last snapshot is at the deadline and matches the projection, use the previous snapshot instead.
-<span class="fc" id="L175">        Row lastSnapshotRow = courseSheet.getRow(1);</span>
-<span class="fc" id="L176">        var startPoint = chooseProjectionStart(enrollmentPoints, thisCourseProjection);</span>
-<span class="fc" id="L177">        lastSnapshotRow.createCell(columnGuide-1).setCellValue(startPoint.progress());</span>
-<span class="fc" id="L178">        lastSnapshotRow.createCell(columnGuide).setCellValue(startPoint.enrollment());</span>
+<span class="fc" id="L176">        Row lastSnapshotRow = courseSheet.getRow(1);</span>
+<span class="fc" id="L177">        var startPoint = chooseProjectionStart(enrollmentPoints, thisCourseProjection);</span>
+<span class="fc" id="L178">        lastSnapshotRow.createCell(columnGuide-1).setCellValue(startPoint.progress());</span>
+<span class="fc" id="L179">        lastSnapshotRow.createCell(columnGuide).setCellValue(startPoint.enrollment());</span>
 
-<span class="fc" id="L180">        Row projectionProperRow = courseSheet.getRow(2);</span>
+<span class="fc" id="L181">        Row projectionProperRow = courseSheet.getRow(2);</span>
         //by definition, we projected until the addDeadline, d=1
-<span class="fc" id="L182">        projectionProperRow.createCell(columnGuide-1).setCellValue(1);</span>
+<span class="fc" id="L183">        projectionProperRow.createCell(columnGuide-1).setCellValue(1);</span>
         
         //Realistically, this does not occur unless our input data was unusuably bad
-<span class="fc" id="L185">        setProjectionCellProper(columnGuide, thisCourseProjection, projectionProperRow);</span>
-<span class="fc" id="L186">        return columnGuide;</span>
+<span class="fc" id="L186">        setProjectionCellProper(columnGuide, thisCourseProjection, projectionProperRow);</span>
+<span class="fc" id="L187">        return columnGuide;</span>
     }
 
     /**
@@ -197,18 +198,18 @@ public class DetailedReport {
      */
     private EnrollmentPoint chooseProjectionStart(ArrayList&lt;EnrollmentPoint&gt; points,
             SummaryReport.CourseProjection projection) {
-<span class="fc" id="L200">        EnrollmentPoint last = points.get(points.size() - 1);</span>
-<span class="pc bpc" id="L201" title="1 of 4 branches missed.">        if (projection == null || projection.projectedEnrollment().isEmpty()</span>
-<span class="fc bfc" id="L202" title="All 2 branches covered.">                || last.progress() &lt; 1.0</span>
-<span class="pc bpc" id="L203" title="1 of 2 branches missed.">                || last.enrollment() != projection.projectedEnrollment().getAsInt()) {</span>
-<span class="fc" id="L204">            return last;</span>
+<span class="fc" id="L201">        EnrollmentPoint last = points.get(points.size() - 1);</span>
+<span class="pc bpc" id="L202" title="1 of 4 branches missed.">        if (projection == null || projection.projectedEnrollment().isEmpty()</span>
+<span class="fc bfc" id="L203" title="All 2 branches covered.">                || last.progress() &lt; 1.0</span>
+<span class="pc bpc" id="L204" title="1 of 2 branches missed.">                || last.enrollment() != projection.projectedEnrollment().getAsInt()) {</span>
+<span class="fc" id="L205">            return last;</span>
         }
-<span class="pc bpc" id="L206" title="1 of 2 branches missed.">        for (int i = points.size() - 2; i &gt;= 0; i--) {</span>
-<span class="pc bpc" id="L207" title="1 of 2 branches missed.">            if (points.get(i).progress() &lt; 1.0) {</span>
-<span class="fc" id="L208">                return points.get(i);</span>
+<span class="pc bpc" id="L207" title="1 of 2 branches missed.">        for (int i = points.size() - 2; i &gt;= 0; i--) {</span>
+<span class="pc bpc" id="L208" title="1 of 2 branches missed.">            if (points.get(i).progress() &lt; 1.0) {</span>
+<span class="fc" id="L209">                return points.get(i);</span>
             }
         }
-<span class="nc" id="L211">        return last;</span>
+<span class="nc" id="L212">        return last;</span>
     }
 
     /**
@@ -219,18 +220,18 @@ public class DetailedReport {
      */
     private void setProjectionCellProper(int columnGuide, SummaryReport.CourseProjection thisCourseProjection,
             Row projectionProperRow) {
-<span class="fc" id="L222">        var projection_cell = projectionProperRow.createCell(columnGuide);</span>
-<span class="pc bpc" id="L223" title="1 of 2 branches missed.">        if(thisCourseProjection == null ||</span>
-<span class="fc bfc" id="L224" title="All 2 branches covered.">            thisCourseProjection.projectedEnrollment().isEmpty() )</span>
+<span class="fc" id="L223">        var projection_cell = projectionProperRow.createCell(columnGuide);</span>
+<span class="pc bpc" id="L224" title="1 of 2 branches missed.">        if(thisCourseProjection == null ||</span>
+<span class="fc bfc" id="L225" title="All 2 branches covered.">            thisCourseProjection.projectedEnrollment().isEmpty() )</span>
         {
-<span class="fc" id="L226">            projection_cell.setCellValue(&quot;N/A&quot;);</span>
+<span class="fc" id="L227">            projection_cell.setCellValue(&quot;N/A&quot;);</span>
         }
         else
         {
-<span class="fc" id="L230">            int knownProjection = thisCourseProjection.projectedEnrollment().getAsInt();</span>
-<span class="fc" id="L231">            projection_cell.setCellValue(knownProjection);</span>
+<span class="fc" id="L231">            int knownProjection = thisCourseProjection.projectedEnrollment().getAsInt();</span>
+<span class="fc" id="L232">            projection_cell.setCellValue(knownProjection);</span>
         }
-<span class="fc" id="L233">    }</span>
+<span class="fc" id="L234">    }</span>
 
     /**
      * Create the component of the row containing snapshot values.
@@ -240,99 +241,106 @@ public class DetailedReport {
      * @param columnGuide last index of columns we are interested in writing to
      */
     private void createRow(Sheet courseSheet, int columnGuide, ArrayList&lt;EnrollmentPoint&gt; enrollmentPoints) {
-<span class="fc bfc" id="L243" title="All 2 branches covered.">        for(int j =0; j&lt;enrollmentPoints.size(); j++)</span>
+<span class="fc bfc" id="L244" title="All 2 branches covered.">        for(int j =0; j&lt;enrollmentPoints.size(); j++)</span>
         {
 
-<span class="fc bfc" id="L246" title="All 2 branches covered.">            if(courseSheet.getRow(j+1)==null)</span>
+<span class="fc bfc" id="L247" title="All 2 branches covered.">            if(courseSheet.getRow(j+1)==null)</span>
             {
-<span class="fc" id="L248">                courseSheet.createRow(j+1);</span>
+<span class="fc" id="L249">                courseSheet.createRow(j+1);</span>
             }
 
-<span class="fc" id="L251">            Row datePointRow = courseSheet.getRow(j+1);</span>
-<span class="fc" id="L252">            datePointRow.createCell(columnGuide-1).setCellValue(enrollmentPoints.get(j).progress());</span>
-<span class="fc" id="L253">            datePointRow.createCell(columnGuide).setCellValue(enrollmentPoints.get(j).enrollment());</span>
+<span class="fc" id="L252">            Row datePointRow = courseSheet.getRow(j+1);</span>
+<span class="fc" id="L253">            datePointRow.createCell(columnGuide-1).setCellValue(enrollmentPoints.get(j).progress());</span>
+<span class="fc" id="L254">            datePointRow.createCell(columnGuide).setCellValue(enrollmentPoints.get(j).enrollment());</span>
             
         }
-<span class="fc" id="L256">    }</span>
+<span class="fc" id="L257">    }</span>
     /**
      * Creates a graph.
      * @param sheet the course sheet where the chart is made
+     * @param lastColumn the last column (width) of sheet data
      */
    public void createEnrollmentChart(XSSFSheet sheet, int lastColumn) {
-<span class="fc" id="L262">        XSSFDrawing drawing = sheet.createDrawingPatriarch();</span>
+<span class="fc" id="L264">        XSSFDrawing drawing = sheet.createDrawingPatriarch();</span>
 
         // Put the chart to the right of columns
-<span class="fc" id="L265">        XSSFClientAnchor anchor = new XSSFClientAnchor(0, 0, 0, 0, lastColumn, 7, lastColumn + 8, 18);</span>
-<span class="fc" id="L266">        XSSFChart chart = drawing.createChart(anchor);</span>
-<span class="fc" id="L267">        chart.setTitleText(&quot;Enrollment Graph&quot;);</span>
+<span class="fc" id="L267">        XSSFClientAnchor anchor = new XSSFClientAnchor(0, 0, 0, 0, lastColumn, 7, lastColumn + 8, 18);</span>
+<span class="fc" id="L268">        XSSFChart chart = drawing.createChart(anchor);</span>
+<span class="fc" id="L269">        chart.setTitleText(&quot;Enrollment Graph&quot;);</span>
         //Legend
-<span class="fc" id="L269">        chart.getOrAddLegend().setPosition(LegendPosition.RIGHT);</span>
+<span class="fc" id="L271">        chart.getOrAddLegend().setPosition(LegendPosition.RIGHT);</span>
 
-<span class="fc" id="L271">        XDDFValueAxis xAxis = chart.createValueAxis(AxisPosition.BOTTOM);</span>
-<span class="fc" id="L272">        xAxis.setTitle(&quot;Enrollment Time Period&quot;);</span>
+<span class="fc" id="L273">        XDDFValueAxis xAxis = chart.createValueAxis(AxisPosition.BOTTOM);</span>
+<span class="fc" id="L274">        xAxis.setTitle(&quot;Enrollment Time Period&quot;);</span>
 
-<span class="fc" id="L274">        XDDFValueAxis yAxis = chart.createValueAxis(AxisPosition.LEFT);</span>
-<span class="fc" id="L275">        yAxis.setTitle(&quot;Enrollment&quot;);</span>
+<span class="fc" id="L276">        XDDFValueAxis yAxis = chart.createValueAxis(AxisPosition.LEFT);</span>
+<span class="fc" id="L277">        yAxis.setTitle(&quot;Enrollment&quot;);</span>
 
-<span class="fc" id="L277">        XDDFScatterChartData data = (XDDFScatterChartData) chart.createData(ChartTypes.SCATTER, xAxis, yAxis);</span>
+<span class="fc" id="L279">        XDDFScatterChartData data = (XDDFScatterChartData) chart.createData(ChartTypes.SCATTER, xAxis, yAxis);</span>
         //This was making the legend show up weird
         //Default colors are set automatically by the chart for each series
-<span class="fc" id="L280">        data.setVaryColors(false);</span>
+<span class="fc" id="L282">        data.setVaryColors(false);</span>
         
-<span class="fc" id="L282">        addSeriesFromSheet(sheet, data);</span>
+<span class="fc" id="L284">        addSeriesFromSheet(sheet, data);</span>
 
-<span class="fc" id="L284">        chart.plot(data);</span>
+<span class="fc" id="L286">        chart.plot(data);</span>
         //Chart style for the scatter plot
-<span class="fc" id="L286">        CTScatterChart scatter = chart.getCTChart().getPlotArea().getScatterChartArray(0);</span>
-<span class="pc bpc" id="L287" title="1 of 2 branches missed.">        if (scatter.getScatterStyle() == null) {</span>
-<span class="fc" id="L288">            scatter.addNewScatterStyle().setVal(STScatterStyle.LINE_MARKER);</span>
+<span class="fc" id="L288">        CTScatterChart scatter = chart.getCTChart().getPlotArea().getScatterChartArray(0);</span>
+<span class="pc bpc" id="L289" title="1 of 2 branches missed.">        if (scatter.getScatterStyle() == null) {</span>
+<span class="fc" id="L290">            scatter.addNewScatterStyle().setVal(STScatterStyle.LINE_MARKER);</span>
         }
-<span class="fc" id="L290">    }</span>
+<span class="fc" id="L292">    }</span>
 
     /**
      * Adds the single projected series:
      * Assuming the last two columns contain the progress and projected enrollment values, x and y values respectively.
+     * @param sheet the sheet under consideration
+     * @param data the scatter data
      */
     private void addSeriesFromSheet(XSSFSheet sheet, XDDFScatterChartData data) {
-<span class="fc" id="L297">        Row header = sheet.getRow(0);</span>
-<span class="fc" id="L298">        int yCol = header.getLastCellNum() - 1;</span>
-<span class="fc" id="L299">        int xCol = yCol - 1;</span>
-<span class="fc" id="L300">        int lastRow = lastNumericRow(sheet, yCol);</span>
+<span class="fc" id="L301">        Row header = sheet.getRow(0);</span>
+<span class="fc" id="L302">        int yColumn = header.getLastCellNum() - 1;</span>
+<span class="fc" id="L303">        int xColumn = yColumn - 1;</span>
+<span class="fc" id="L304">        int lastRow = lastNumericRow(sheet, yColumn);</span>
         //Prevents creating a series when there are no numeric data rows
-<span class="pc bpc" id="L302" title="1 of 2 branches missed.">        if (lastRow &lt; 1) {</span>
-<span class="nc" id="L303">            return;</span>
+<span class="pc bpc" id="L306" title="1 of 2 branches missed.">        if (lastRow &lt; 1) {</span>
+<span class="nc" id="L307">            return;</span>
         }
         //Create the x and y data sources from the sheet
-<span class="fc" id="L306">        XDDFNumericalDataSource&lt;Double&gt; xs = XDDFDataSourcesFactory.fromNumericCellRange(</span>
-            sheet, new CellRangeAddress(1, lastRow, xCol, xCol));
-<span class="fc" id="L308">        XDDFNumericalDataSource&lt;Double&gt; ys = XDDFDataSourcesFactory.fromNumericCellRange(</span>
-            sheet, new CellRangeAddress(1, lastRow, yCol, yCol));
+<span class="fc" id="L310">        XDDFNumericalDataSource&lt;Double&gt; xDataSource = XDDFDataSourcesFactory.fromNumericCellRange(</span>
+            sheet, new CellRangeAddress(1, lastRow, xColumn, xColumn));
+<span class="fc" id="L312">        XDDFNumericalDataSource&lt;Double&gt; yDataSource = XDDFDataSourcesFactory.fromNumericCellRange(</span>
+            sheet, new CellRangeAddress(1, lastRow, yColumn, yColumn));
 
         //Add the series to the chart data
-<span class="fc" id="L312">        XDDFScatterChartData.Series series = (XDDFScatterChartData.Series) data.addSeries(xs, ys);</span>
-<span class="fc" id="L313">        series.setTitle(header.getCell(yCol).getStringCellValue(),</span>
-<span class="fc" id="L314">            new CellReference(sheet.getSheetName(), 0, yCol, true, true));//Set the series title from the header cell</span>
+<span class="fc" id="L316">        XDDFScatterChartData.Series series = (XDDFScatterChartData.Series) data.addSeries(xDataSource, yDataSource);</span>
+<span class="fc" id="L317">        series.setTitle(header.getCell(yColumn).getStringCellValue(),</span>
+<span class="fc" id="L318">            new CellReference(sheet.getSheetName(), 0, yColumn, true, true));//Set the series title from the header cell</span>
         
         //Getting rid of plot points to create a line
-<span class="fc" id="L317">        series.setMarkerStyle(MarkerStyle.NONE);</span>
+<span class="fc" id="L321">        series.setMarkerStyle(MarkerStyle.NONE);</span>
         //Enabling line smoothing
         //In the picture, his lines are smooth 
-<span class="fc" id="L320">        series.setSmooth(true);</span>
-<span class="fc" id="L321">    }</span>
+<span class="fc" id="L324">        series.setSmooth(true);</span>
+<span class="fc" id="L325">    }</span>
 
-    //Helper method to find the last row with numeric data in a given column
-    /** @return index of the last row in the unbroken run of numeric cells below the header, or 0 if none */
+    /** 
+     * Helper method to find the last row with numeric data in a given column.
+     * @param sheet to check
+     * @param column to check
+     * @return index of the last row in the unbroken run of numeric cells below the header, or 0 if none 
+     */
     private int lastNumericRow(XSSFSheet sheet, int column) {
-<span class="fc" id="L326">        int last = 0;</span>
-<span class="fc bfc" id="L327" title="All 2 branches covered.">        for (int r = 1; r &lt;= sheet.getLastRowNum(); r++) {</span>
-<span class="fc" id="L328">            Row row = sheet.getRow(r);</span>
-<span class="pc bpc" id="L329" title="1 of 4 branches missed.">            if (row == null || row.getCell(column) == null</span>
-<span class="fc bfc" id="L330" title="All 2 branches covered.">                    || row.getCell(column).getCellType() != CellType.NUMERIC) {</span>
-<span class="fc" id="L331">                break;</span>
+<span class="fc" id="L334">        int last = 0;</span>
+<span class="fc bfc" id="L335" title="All 2 branches covered.">        for (int r = 1; r &lt;= sheet.getLastRowNum(); r++) {</span>
+<span class="fc" id="L336">            Row row = sheet.getRow(r);</span>
+<span class="pc bpc" id="L337" title="1 of 4 branches missed.">            if (row == null || row.getCell(column) == null</span>
+<span class="fc bfc" id="L338" title="All 2 branches covered.">                    || row.getCell(column).getCellType() != CellType.NUMERIC) {</span>
+<span class="fc" id="L339">                break;</span>
             }
-<span class="fc" id="L333">            last = r;</span>
+<span class="fc" id="L341">            last = r;</span>
         }
-<span class="fc" id="L335">        return last;</span>
+<span class="fc" id="L343">        return last;</span>
 }
 
 }

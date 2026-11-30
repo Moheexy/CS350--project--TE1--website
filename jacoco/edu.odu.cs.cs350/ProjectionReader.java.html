@@ -65,10 +65,10 @@ public class ProjectionReader {
             LocalDate addDeadlineDate;
 
             // Get date borders
-<span class="fc" id="L68">            File preRegistrationAddDeadlineDatesFile = new File(</span>
+<span class="fc" id="L68">            File registrationDeadlineDates = new File(</span>
 <span class="fc" id="L69">                    (semesterDirectory.toString() + File.separator + &quot;dates.txt&quot;));</span>
 
-<span class="fc" id="L71">            ArrayList&lt;LocalDate&gt; dateBorders = dateBorders(preRegistrationAddDeadlineDatesFile, semesterCode);</span>
+<span class="fc" id="L71">            ArrayList&lt;LocalDate&gt; dateBorders = dateBorders(registrationDeadlineDates, semesterCode);</span>
 <span class="fc" id="L72">            dateOfPreregistration = dateBorders.get(0);</span>
 <span class="fc" id="L73">            addDeadlineDate = dateBorders.get(1);</span>
 
