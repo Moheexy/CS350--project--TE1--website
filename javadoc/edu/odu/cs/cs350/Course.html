@@ -69,6 +69,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#getTotalCap()" tabindex="0">getTotalCap()</a></li>
 <li><a href="#projectEnrollments(java.util.List)" tabindex="0">projectEnrollments(List)</a></li>
 <li><a href="#progressAt(edu.odu.cs.cs350.Semester,java.time.LocalDate)" tabindex="0">progressAt(Semester, LocalDate)</a></li>
+<li><a href="#enrollmentAt(edu.odu.cs.cs350.Semester,java.lang.String,double)" tabindex="0">enrollmentAt(Semester, String, double)</a></li>
 <li><a href="#getPoints(edu.odu.cs.cs350.Semester,java.lang.String)" tabindex="0">getPoints(Semester, String)</a></li>
 </ol>
 </li>
@@ -140,29 +141,34 @@ snapshot date and its add deadline in a past semester.</div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#findTotalEnrollment()" class="member-name-link">findTotalEnrollment</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCourseName()" class="member-name-link">getCourseName</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/OptionalDouble.html" title="class or interface in java.util" class="external-link">OptionalDouble</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#enrollmentAt(edu.odu.cs.cs350.Semester,java.lang.String,double)" class="member-name-link">enrollmentAt</a><wbr>(<a href="Semester.html" title="class in edu.odu.cs.cs350">Semester</a>&nbsp;semester,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;courseName,
+ double&nbsp;targetProgress)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#findTotalEnrollment()" class="member-name-link">findTotalEnrollment</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html" title="class or interface in java.util" class="external-link">ArrayList</a><wbr>&lt;<a href="Offering.html" title="class in edu.odu.cs.cs350">Offering</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getOfferings()" class="member-name-link">getOfferings</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCourseName()" class="member-name-link">getCourseName</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>protected static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html" title="class or interface in java.util" class="external-link">ArrayList</a><wbr>&lt;<a href="Course.EnrollmentPoint.html" title="class in edu.odu.cs.cs350">Course.EnrollmentPoint</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#getPoints(edu.odu.cs.cs350.Semester,java.lang.String)" class="member-name-link">getPoints</a><wbr>(<a href="Semester.html" title="class in edu.odu.cs.cs350">Semester</a>&nbsp;semester,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html" title="class or interface in java.util" class="external-link">ArrayList</a><wbr>&lt;<a href="Offering.html" title="class in edu.odu.cs.cs350">Offering</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getOfferings()" class="member-name-link">getOfferings</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>protected static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html" title="class or interface in java.util" class="external-link">ArrayList</a><wbr>&lt;<a href="Course.EnrollmentPoint.html" title="class in edu.odu.cs.cs350">Course.EnrollmentPoint</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#getPoints(edu.odu.cs.cs350.Semester,java.lang.String)" class="member-name-link">getPoints</a><wbr>(<a href="Semester.html" title="class in edu.odu.cs.cs350">Semester</a>&nbsp;semester,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;courseName)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTotalCap()" class="member-name-link">getTotalCap</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>protected static double</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#progressAt(edu.odu.cs.cs350.Semester,java.time.LocalDate)" class="member-name-link">progressAt</a><wbr>(<a href="Semester.html" title="class in edu.odu.cs.cs350">Semester</a>&nbsp;semester,
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTotalCap()" class="member-name-link">getTotalCap</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>protected static double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#progressAt(edu.odu.cs.cs350.Semester,java.time.LocalDate)" class="member-name-link">progressAt</a><wbr>(<a href="Semester.html" title="class in edu.odu.cs.cs350">Semester</a>&nbsp;semester,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;date)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="SummaryReport.html" title="class in edu.odu.cs.cs350">SummaryReport</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#projectEnrollments(java.util.List)" class="member-name-link">projectEnrollments</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Semester.html" title="class in edu.odu.cs.cs350">Semester</a>&gt;&nbsp;semesters)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="SummaryReport.html" title="class in edu.odu.cs.cs350">SummaryReport</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#projectEnrollments(java.util.List)" class="member-name-link">projectEnrollments</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Semester.html" title="class in edu.odu.cs.cs350">Semester</a>&gt;&nbsp;semesters)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Conducts enrollment projection over a list of semesters.</div>
 </div>
 </div>
@@ -275,6 +281,16 @@ snapshot date and its add deadline in a past semester.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected static</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">progressAt</span><wbr><span class="parameters">(<a href="Semester.html" title="class in edu.odu.cs.cs350">Semester</a>&nbsp;semester,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;date)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="enrollmentAt(edu.odu.cs.cs350.Semester,java.lang.String,double)">
+<h3>enrollmentAt</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/OptionalDouble.html" title="class or interface in java.util" class="external-link">OptionalDouble</a></span>&nbsp;<span class="element-name">enrollmentAt</span><wbr><span class="parameters">(<a href="Semester.html" title="class in edu.odu.cs.cs350">Semester</a>&nbsp;semester,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;courseName,
+ double&nbsp;targetProgress)</span></div>
 </div>
 </section>
 </li>

@@ -225,7 +225,7 @@ public final class Course {
 
     //Interpolation
     //Build (progress, enrollment) pairs from every snapshot where the course exists.
-    private static OptionalDouble enrollmentAt(
+    public static OptionalDouble enrollmentAt(
         Semester semester,
         String courseName,
         double targetProgress) {
