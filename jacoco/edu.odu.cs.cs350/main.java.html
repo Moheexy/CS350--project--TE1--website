@@ -71,9 +71,9 @@ public final class main {
         // Remove duplicate directories
 <span class="fc" id="L72">        semesterDirectories = removeDuplicateDirectories(semesterDirectories);</span>
 
-<span class="pc bpc" id="L74" title="1 of 2 branches missed.">        if (semesterDirectories.size() &lt; 2) {</span>
-<span class="nc" id="L75">            System.err.println(&quot;Too few unique semester directories entered.&quot;);</span>
-<span class="nc" id="L76">            return;</span>
+<span class="fc bfc" id="L74" title="All 2 branches covered.">        if (semesterDirectories.size() &lt; 2) {</span>
+<span class="fc" id="L75">            System.err.println(&quot;Too few unique semester directories entered.&quot;);</span>
+<span class="fc" id="L76">            return;</span>
         }
 
         // Create DPR output directory if it doesn't exist
@@ -137,7 +137,7 @@ public final class main {
 <span class="fc" id="L137">            Path pathToCheck = semesterDirectories.get(pathIndex);</span>
 <span class="fc bfc" id="L138" title="All 2 branches covered.">            if(knownDirPaths.contains(pathToCheck))</span>
             {
-<span class="fc" id="L140">               System.out.println(&quot;Duplcate path entered: \&quot;&quot; + pathToCheck.toString() + &quot;\&quot;, omitting directory.&quot;);</span>
+<span class="fc" id="L140">               System.out.println(&quot;Duplicate path entered: \&quot;&quot; + pathToCheck.getFileName().toString() + &quot;\&quot;, omitting directory.&quot;);</span>
 <span class="fc" id="L141">               semesterDirectories.remove(pathIndex);</span>
             }
 <span class="fc" id="L143">            knownDirPaths.add(pathToCheck);</span>
