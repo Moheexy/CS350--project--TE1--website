@@ -382,50 +382,54 @@ public class DetailedReport {
 <span class="fc" id="L382">                }</span>
             }
 
-            // Skip this d value when no historical semester can provide it
-<span class="fc bfc" id="L386" title="All 2 branches covered.">            if (semesterCount &gt; 0) {</span>
-<span class="fc" id="L387">                Row row = sheet.getRow(rowIndex);</span>
-<span class="fc bfc" id="L388" title="All 2 branches covered.">                if (row == null) {</span>
-<span class="fc" id="L389">                    row = sheet.createRow(rowIndex);</span>
+            // Keep the historical chart anchored at d=0 even when no semester
+            // has enough snapshots to provide an enrollment value there.
+<span class="fc bfc" id="L387" title="All 4 branches covered.">            if (semesterCount &gt; 0 || step == 0) {</span>
+<span class="fc" id="L388">                Row row = sheet.getRow(rowIndex);</span>
+<span class="fc bfc" id="L389" title="All 2 branches covered.">                if (row == null) {</span>
+<span class="fc" id="L390">                    row = sheet.createRow(rowIndex);</span>
                 }
-<span class="fc" id="L391">                row.createCell(progressColumn).setCellValue(progress);</span>
-<span class="fc" id="L392">                row.createCell(progressColumn + 1).setCellValue(totalEnrollment / semesterCount);</span>
-<span class="fc" id="L393">                rowIndex++;</span>
+<span class="fc" id="L392">                row.createCell(progressColumn).setCellValue(progress);</span>
+<span class="fc bfc" id="L393" title="All 2 branches covered.">                double averageEnrollment = semesterCount &gt; 0</span>
+<span class="fc" id="L394">                        ? totalEnrollment / semesterCount</span>
+<span class="fc" id="L395">                        : 0.0;</span>
+<span class="fc" id="L396">                row.createCell(progressColumn + 1).setCellValue(averageEnrollment);</span>
+<span class="fc" id="L397">                rowIndex++;</span>
             }
         }
-<span class="fc" id="L396">    }</span>
+<span class="fc" id="L400">    }</span>
 
     // Adds the averaged historical enrollment line to the chart
     private void addHistorySeriesFromSheet(XSSFSheet sheet, XDDFScatterChartData data) {
-<span class="fc" id="L400">        Row header = sheet.getRow(0);</span>
-<span class="fc" id="L401">        int xColumn = -1;</span>
+<span class="fc" id="L404">        Row header = sheet.getRow(0);</span>
+<span class="fc" id="L405">        int xColumn = -1;</span>
 
-<span class="pc bpc" id="L403" title="1 of 2 branches missed.">        for (int column = 0; column &lt; header.getLastCellNum(); column++) {</span>
-<span class="pc bpc" id="L404" title="1 of 2 branches missed.">            if (header.getCell(column) != null</span>
-<span class="fc bfc" id="L405" title="All 2 branches covered.">                    &amp;&amp; &quot;d History&quot;.equals(header.getCell(column).getStringCellValue())) {</span>
-<span class="fc" id="L406">                xColumn = column;</span>
-<span class="fc" id="L407">                break;</span>
+<span class="pc bpc" id="L407" title="1 of 2 branches missed.">        for (int column = 0; column &lt; header.getLastCellNum(); column++) {</span>
+<span class="pc bpc" id="L408" title="1 of 2 branches missed.">            if (header.getCell(column) != null</span>
+<span class="fc bfc" id="L409" title="All 2 branches covered.">                    &amp;&amp; &quot;d History&quot;.equals(header.getCell(column).getStringCellValue())) {</span>
+<span class="fc" id="L410">                xColumn = column;</span>
+<span class="fc" id="L411">                break;</span>
             }
         }
 
-<span class="pc bpc" id="L411" title="1 of 2 branches missed.">        if (xColumn &lt; 0) {</span>
-<span class="nc" id="L412">            return;</span>
+<span class="pc bpc" id="L415" title="1 of 2 branches missed.">        if (xColumn &lt; 0) {</span>
+<span class="nc" id="L416">            return;</span>
         }
 
-<span class="fc" id="L415">        int yColumn = xColumn + 1;</span>
-<span class="fc" id="L416">        int lastRow = lastNumericRow(sheet, yColumn);</span>
+<span class="fc" id="L419">        int yColumn = xColumn + 1;</span>
+<span class="fc" id="L420">        int lastRow = lastNumericRow(sheet, yColumn);</span>
 
-<span class="fc bfc" id="L418" title="All 2 branches covered.">        if (lastRow &lt; 1) {</span>
-<span class="fc" id="L419">            return;</span>
+<span class="pc bpc" id="L422" title="1 of 2 branches missed.">        if (lastRow &lt; 1) {</span>
+<span class="nc" id="L423">            return;</span>
         }
 
-<span class="fc" id="L422">        XDDFNumericalDataSource&lt;Double&gt; xDataSource = XDDFDataSourcesFactory.fromNumericCellRange(sheet, new CellRangeAddress(1, lastRow, xColumn, xColumn));</span>
-<span class="fc" id="L423">        XDDFNumericalDataSource&lt;Double&gt; yDataSource = XDDFDataSourcesFactory.fromNumericCellRange(sheet, new CellRangeAddress(1, lastRow, yColumn, yColumn));</span>
-<span class="fc" id="L424">        XDDFScatterChartData.Series series = (XDDFScatterChartData.Series) data.addSeries(xDataSource, yDataSource);</span>
+<span class="fc" id="L426">        XDDFNumericalDataSource&lt;Double&gt; xDataSource = XDDFDataSourcesFactory.fromNumericCellRange(sheet, new CellRangeAddress(1, lastRow, xColumn, xColumn));</span>
+<span class="fc" id="L427">        XDDFNumericalDataSource&lt;Double&gt; yDataSource = XDDFDataSourcesFactory.fromNumericCellRange(sheet, new CellRangeAddress(1, lastRow, yColumn, yColumn));</span>
+<span class="fc" id="L428">        XDDFScatterChartData.Series series = (XDDFScatterChartData.Series) data.addSeries(xDataSource, yDataSource);</span>
 
-<span class="fc" id="L426">        series.setTitle(header.getCell(yColumn).getStringCellValue(), new CellReference(sheet.getSheetName(), 0, yColumn, true, true));</span>
-<span class="fc" id="L427">        series.setMarkerStyle(MarkerStyle.NONE);</span>
-<span class="fc" id="L428">        series.setSmooth(true);</span>
-<span class="fc" id="L429">    }</span>
+<span class="fc" id="L430">        series.setTitle(header.getCell(yColumn).getStringCellValue(), new CellReference(sheet.getSheetName(), 0, yColumn, true, true));</span>
+<span class="fc" id="L431">        series.setMarkerStyle(MarkerStyle.NONE);</span>
+<span class="fc" id="L432">        series.setSmooth(true);</span>
+<span class="fc" id="L433">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
