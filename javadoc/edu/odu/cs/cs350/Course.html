@@ -145,7 +145,9 @@ snapshot date and its add deadline in a past semester.</div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#enrollmentAt(edu.odu.cs.cs350.Semester,java.lang.String,double)" class="member-name-link">enrollmentAt</a><wbr>(<a href="Semester.html" title="class in edu.odu.cs.cs350">Semester</a>&nbsp;semester,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;courseName,
  double&nbsp;targetProgress)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Finds the enrollment of a course for a given seemster at a particular point.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#findTotalEnrollment()" class="member-name-link">findTotalEnrollment</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -291,6 +293,15 @@ snapshot date and its add deadline in a past semester.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/OptionalDouble.html" title="class or interface in java.util" class="external-link">OptionalDouble</a></span>&nbsp;<span class="element-name">enrollmentAt</span><wbr><span class="parameters">(<a href="Semester.html" title="class in edu.odu.cs.cs350">Semester</a>&nbsp;semester,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;courseName,
  double&nbsp;targetProgress)</span></div>
+<div class="block">Finds the enrollment of a course for a given seemster at a particular point.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>semester</code> - to consider</dd>
+<dd><code>courseName</code> - to consider</dd>
+<dd><code>targetProgress</code> - to consider</dd>
+<dt>Returns:</dt>
+<dd>the interpolated/uninterpolated/non-existent enrollment value</dd>
+</dl>
 </div>
 </section>
 </li>

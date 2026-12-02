@@ -225,75 +225,84 @@ public final class Course {
 
     //Interpolation
     //Build (progress, enrollment) pairs from every snapshot where the course exists.
+
+    /**
+     * Finds the enrollment of a course for a given seemster at a particular point.
+     * 
+     * @param semester to consider
+     * @param courseName to consider
+     * @param targetProgress to consider
+     * @return the interpolated/uninterpolated/non-existent enrollment value
+     */
     public static OptionalDouble enrollmentAt(
         Semester semester,
         String courseName,
         double targetProgress) {
 
-<span class="fc" id="L233">        ArrayList&lt;EnrollmentPoint&gt; points = getPoints(semester, courseName);</span>
+<span class="fc" id="L242">        ArrayList&lt;EnrollmentPoint&gt; points = getPoints(semester, courseName);</span>
         
         //Case exact match, no interpolation
-<span class="fc" id="L236">        EnrollmentPoint lower = null;</span>
-<span class="fc" id="L237">        EnrollmentPoint upper = null;</span>
-<span class="fc bfc" id="L238" title="All 2 branches covered.">        for (EnrollmentPoint point : points) {</span>
-<span class="fc bfc" id="L239" title="All 2 branches covered.">            if (Double.compare(point.progress(), targetProgress) == 0) {</span>
-<span class="fc" id="L240">                return OptionalDouble.of(point.enrollment());</span>
+<span class="fc" id="L245">        EnrollmentPoint lower = null;</span>
+<span class="fc" id="L246">        EnrollmentPoint upper = null;</span>
+<span class="fc bfc" id="L247" title="All 2 branches covered.">        for (EnrollmentPoint point : points) {</span>
+<span class="fc bfc" id="L248" title="All 2 branches covered.">            if (Double.compare(point.progress(), targetProgress) == 0) {</span>
+<span class="fc" id="L249">                return OptionalDouble.of(point.enrollment());</span>
             }
             //Points are sorted by progress, so the last point below the
             //target is the closest one below, and the first point above
             //it is the closest one above; no extra comparisons needed.
-<span class="fc bfc" id="L245" title="All 2 branches covered.">            if (point.progress() &lt; targetProgress) {</span>
-<span class="fc" id="L246">                lower = point;</span>
-<span class="fc bfc" id="L247" title="All 2 branches covered.">            } else if (upper == null) {</span>
-<span class="fc" id="L248">                upper = point;</span>
+<span class="fc bfc" id="L254" title="All 2 branches covered.">            if (point.progress() &lt; targetProgress) {</span>
+<span class="fc" id="L255">                lower = point;</span>
+<span class="fc bfc" id="L256" title="All 2 branches covered.">            } else if (upper == null) {</span>
+<span class="fc" id="L257">                upper = point;</span>
             }
-<span class="fc" id="L250">        }</span>
+<span class="fc" id="L259">        }</span>
         
-<span class="fc" id="L252">        return finalizeInterpolation(targetProgress, lower, upper);</span>
+<span class="fc" id="L261">        return finalizeInterpolation(targetProgress, lower, upper);</span>
     }
 
     private static OptionalDouble finalizeInterpolation(double targetProgress, EnrollmentPoint lower, EnrollmentPoint upper) {
         //Target outside the historical data (before the first or after the last snapshot) cannot interpolate
-<span class="fc bfc" id="L257" title="All 4 branches covered.">        if (lower == null || upper == null) {</span>
-<span class="fc" id="L258">            return OptionalDouble.empty();</span>
+<span class="fc bfc" id="L266" title="All 4 branches covered.">        if (lower == null || upper == null) {</span>
+<span class="fc" id="L267">            return OptionalDouble.empty();</span>
         }
         // h(d) = h(dₐ) + (d−dₐ)/(d_b−dₐ) · (h(d_b) − h(dₐ))
-<span class="fc" id="L261">        double fraction = (targetProgress - lower.progress())</span>
-<span class="fc" id="L262">            / (upper.progress() - lower.progress());</span>
-<span class="fc" id="L263">        return OptionalDouble.of(</span>
-<span class="fc" id="L264">            lower.enrollment() + fraction * (upper.enrollment() - lower.enrollment()));</span>
+<span class="fc" id="L270">        double fraction = (targetProgress - lower.progress())</span>
+<span class="fc" id="L271">            / (upper.progress() - lower.progress());</span>
+<span class="fc" id="L272">        return OptionalDouble.of(</span>
+<span class="fc" id="L273">            lower.enrollment() + fraction * (upper.enrollment() - lower.enrollment()));</span>
     }
 
     protected static ArrayList&lt;EnrollmentPoint&gt; getPoints(Semester semester, String courseName) {
-<span class="fc" id="L268">        ArrayList&lt;EnrollmentPoint&gt; points = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L269" title="All 2 branches covered.">        for (EnrollmentSnapshot snapshot : semester.getEnrollmentSnapshots()) {</span>
-<span class="fc" id="L270">            Course course = findCourse(snapshot, courseName);</span>
-<span class="fc bfc" id="L271" title="All 2 branches covered.">            if (course != null) {</span>
-<span class="fc" id="L272">                points.add(new EnrollmentPoint(</span>
-<span class="fc" id="L273">                    progressAt(semester, snapshot.getSnapShotDateValue()),</span>
-<span class="fc" id="L274">                    course.findTotalEnrollment()));</span>
+<span class="fc" id="L277">        ArrayList&lt;EnrollmentPoint&gt; points = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L278" title="All 2 branches covered.">        for (EnrollmentSnapshot snapshot : semester.getEnrollmentSnapshots()) {</span>
+<span class="fc" id="L279">            Course course = findCourse(snapshot, courseName);</span>
+<span class="fc bfc" id="L280" title="All 2 branches covered.">            if (course != null) {</span>
+<span class="fc" id="L281">                points.add(new EnrollmentPoint(</span>
+<span class="fc" id="L282">                    progressAt(semester, snapshot.getSnapShotDateValue()),</span>
+<span class="fc" id="L283">                    course.findTotalEnrollment()));</span>
             }
-<span class="fc" id="L276">        }</span>
+<span class="fc" id="L285">        }</span>
         //Chronological order on the 0...1 scale.
-<span class="fc" id="L278">        points.sort(Comparator.comparingDouble(EnrollmentPoint::progress));</span>
-<span class="fc" id="L279">        return points;</span>
+<span class="fc" id="L287">        points.sort(Comparator.comparingDouble(EnrollmentPoint::progress));</span>
+<span class="fc" id="L288">        return points;</span>
     }
     //A semester with no snapshots 
     //The Semester constructor guarantees snapshots are non-empty and sorted
     //chronologically, so the last element is the latest snapshot.
     private static EnrollmentSnapshot latestSnapshot(Semester semester) {
-<span class="fc" id="L285">        List&lt;EnrollmentSnapshot&gt; snapshots = semester.getEnrollmentSnapshots();</span>
-<span class="fc" id="L286">        return snapshots.get(snapshots.size() - 1);</span>
+<span class="fc" id="L294">        List&lt;EnrollmentSnapshot&gt; snapshots = semester.getEnrollmentSnapshots();</span>
+<span class="fc" id="L295">        return snapshots.get(snapshots.size() - 1);</span>
     }
 
     private static Course findCourse(EnrollmentSnapshot snapshot, String courseName) {
-<span class="fc" id="L290">        return snapshot.getCourseList().stream()</span>
-<span class="fc" id="L291">            .filter(course -&gt; course.getCourseName().equals(courseName))</span>
-<span class="fc" id="L292">            .findFirst()</span>
-<span class="fc" id="L293">            .orElse(null);</span>
+<span class="fc" id="L299">        return snapshot.getCourseList().stream()</span>
+<span class="fc" id="L300">            .filter(course -&gt; course.getCourseName().equals(courseName))</span>
+<span class="fc" id="L301">            .findFirst()</span>
+<span class="fc" id="L302">            .orElse(null);</span>
     }
 
-<span class="fc" id="L296">    protected record EnrollmentPoint(double progress, int enrollment) {</span>
+<span class="fc" id="L305">    protected record EnrollmentPoint(double progress, int enrollment) {</span>
     }
 
     /**
@@ -323,7 +332,7 @@ public final class Course {
          */
         public static int projectEnrollment(int currentSnapshotEnrollment, int historicalSnapshotEnrollment, int historicalDeadlineEnrollment) {
             //Int overload (key unit tests) 
-<span class="fc" id="L326">            return projectEnrollment(</span>
+<span class="fc" id="L335">            return projectEnrollment(</span>
                 currentSnapshotEnrollment,
                 (double) historicalSnapshotEnrollment,
                 (double) historicalDeadlineEnrollment);
@@ -341,19 +350,19 @@ public final class Course {
             int currentSnapshotEnrollment,
             double historicalSnapshotEnrollment,
             double historicalDeadlineEnrollment) {
-<span class="fc" id="L344">            requirePositiveEnrollmentValue(currentSnapshotEnrollment,</span>
+<span class="fc" id="L353">            requirePositiveEnrollmentValue(currentSnapshotEnrollment,</span>
                 &quot;Current enrollment must be nonnegative.&quot;);
-<span class="fc" id="L346">            requirePositiveEnrollmentValue(historicalSnapshotEnrollment,</span>
+<span class="fc" id="L355">            requirePositiveEnrollmentValue(historicalSnapshotEnrollment,</span>
                 &quot;Historical snapshot enrollment must be nonnegative.&quot;);
-<span class="fc" id="L348">            requirePositiveEnrollmentValue(historicalDeadlineEnrollment,</span>
+<span class="fc" id="L357">            requirePositiveEnrollmentValue(historicalDeadlineEnrollment,</span>
                 &quot;Historical deadline enrollment must be nonnegative.&quot;);
 
-<span class="fc bfc" id="L351" title="All 2 branches covered.">            if (historicalSnapshotEnrollment == 0) {</span>
-<span class="fc" id="L352">                return projectWithoutHistoricalGrowth(</span>
+<span class="fc bfc" id="L360" title="All 2 branches covered.">            if (historicalSnapshotEnrollment == 0) {</span>
+<span class="fc" id="L361">                return projectWithoutHistoricalGrowth(</span>
                     currentSnapshotEnrollment, historicalDeadlineEnrollment);
             }
 
-<span class="fc" id="L356">            return roundToNearestStudent(</span>
+<span class="fc" id="L365">            return roundToNearestStudent(</span>
                 currentSnapshotEnrollment
                     * (double) historicalDeadlineEnrollment
                     / historicalSnapshotEnrollment);
@@ -368,11 +377,11 @@ public final class Course {
          * @return the projected enrollment without factoring in historical enrollment (currentSnapshotEnrollment)
          */
         private static int projectWithoutHistoricalGrowth(int currentSnapshotEnrollment, double historicalDeadlineEnrollment) {
-<span class="fc bfc" id="L371" title="All 2 branches covered.">            if (historicalDeadlineEnrollment &gt; 0) {</span>
-<span class="fc" id="L372">                throw new IllegalArgumentException(</span>
+<span class="fc bfc" id="L380" title="All 2 branches covered.">            if (historicalDeadlineEnrollment &gt; 0) {</span>
+<span class="fc" id="L381">                throw new IllegalArgumentException(</span>
                     &quot;Enrollment growth did not occur until after the relative cutoff date; no projection can be made.&quot;);
             }
-<span class="fc" id="L375">            return currentSnapshotEnrollment;</span>
+<span class="fc" id="L384">            return currentSnapshotEnrollment;</span>
         }
 
         /** Reject negative enrollment values with a caller-specific message.
@@ -382,10 +391,10 @@ public final class Course {
          * @param message the message to display if value invalid
          */
         private static void requirePositiveEnrollmentValue(double value, String message) {
-<span class="fc bfc" id="L385" title="All 4 branches covered.">            if (!Double.isFinite(value) || value &lt; 0) {</span>
-<span class="fc" id="L386">                throw new IllegalArgumentException(message);</span>
+<span class="fc bfc" id="L394" title="All 4 branches covered.">            if (!Double.isFinite(value) || value &lt; 0) {</span>
+<span class="fc" id="L395">                throw new IllegalArgumentException(message);</span>
             }
-<span class="fc" id="L388">        }</span>
+<span class="fc" id="L397">        }</span>
 
         /** Round a raw projected enrollment to the nearest whole student.
          * 
@@ -393,7 +402,7 @@ public final class Course {
          * @return the projection, rounded to the nearest student (whole number)
          */
         private static int roundToNearestStudent(double rawProjection) {
-<span class="fc" id="L396">            return (int) Math.round(rawProjection);</span>
+<span class="fc" id="L405">            return (int) Math.round(rawProjection);</span>
         }
     }
 }
