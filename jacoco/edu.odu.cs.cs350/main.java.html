@@ -99,12 +99,12 @@ public final class main {
 <span class="fc" id="L99">            System.out.println(sumReport.printMenu());</span>
 
 <span class="fc" id="L101">            DetailedReport detailedProjectionReport = new DetailedReport(allSemesters,detailedProjectReportOutputPath);</span>
-<span class="nc" id="L102">            detailedProjectionReport.writeReport(sumReport.getProjectedCourses());</span>
+<span class="fc" id="L102">            detailedProjectionReport.writeReport(sumReport.getProjectedCourses());</span>
         }
 <span class="fc" id="L104">        catch (IOException | IllegalArgumentException e)</span>
         {
 <span class="fc" id="L106">            System.err.println(&quot;Unable to calculate enrollment projection: &quot; + e.getMessage());</span>
-<span class="nc" id="L107">        }</span>
+<span class="fc" id="L107">        }</span>
 <span class="fc" id="L108">    }</span>
 
     /**
